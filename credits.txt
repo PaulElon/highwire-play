@@ -1,0 +1,1 @@
+Independent game. Robot based on Grab3D Porcelain Android (CC0). Rock Face 03 by Dario Barresi / Rico Cilliers and Aerial Rocks 02 by Rob Tuytel, Poly Haven (CC0). Three.js MIT license included.
