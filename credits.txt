@@ -1,1 +1,9 @@
-Independent game. Robot based on Grab3D Porcelain Android (CC0). Rock Face 03 by Dario Barresi / Rico Cilliers and Aerial Rocks 02 by Rob Tuytel, Poly Haven (CC0). Three.js MIT license included.
+Independent game. Highwire flight collection
+Models adapted for gameplay through mesh reduction, material baking, rigging, scaling and animation.
+Tesla Optimus Gen 3 by Michael https://sketchfab.com/3d-models/tesla-optimus-gen-3-0c8f83683b094ee4851c30ca1e8cf1c1
+Tesla Cybertruck by TAIGA-ZOE https://sketchfab.com/3d-models/tesla-cybertruck-8950fc178e254c9198b2a8555ef1590a
+Spacex Starship by timofeyr0 https://sketchfab.com/3d-models/spacex-starship-0dde7c3a60e8488388d5cccc68368ae4
+These three models are licensed CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Mars 2020 Perseverance Rover by Brian Kumanchik, NASA/JPL-Caltech. Adapted from https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Mars%202020%20Perseverance%20Rover
+Independent game. No endorsement implied.
+ Rock Face 03 by Dario Barresi / Rico Cilliers and Aerial Rocks 02 by Rob Tuytel, Poly Haven (CC0). Three.js MIT license included.
