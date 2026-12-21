@@ -1,4 +1,4 @@
-const key='highwire-be34787fe8', files=["./","app.js","icon.png","manifest.webmanifest","Automaton.gltf","Automaton.bin","shell.jpg","normal.jpg","rock.jpg","cliffs.jpg","sand.jpg"]
+const key='highwire-6e2b72420c', files=["./","app.js","icon.png","manifest.webmanifest","Automaton.gltf","Automaton.bin","shell.jpg","normal.jpg","rock.jpg","cliffs.jpg","sand.jpg"]
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(key)
  for(const url of files){
