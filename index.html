@@ -19,6 +19,7 @@ button{cursor:pointer;white-space:nowrap}header button{padding:0 13px}#hud{font-
 #lobby{background:#13171bef;padding:16px;border-radius:16px}
 input{width:100%;color:white;background:#0e1216;border:1px solid #ffffff55;border-radius:10px;font-size:16px;padding:11px;user-select:text;-webkit-user-select:text;touch-action:auto}
 #modes button{padding:0 6px}
+#build{display:block;margin-top:8px;opacity:.72;letter-spacing:1px;font-size:10px}
 </style>
 <main>
 <div id=meter></div>
@@ -30,6 +31,7 @@ input{width:100%;color:white;background:#0e1216;border:1px solid #ffffff55;borde
  <nav id=modes><button id=campaign class=active>Missions</button><button id=endless>Endless</button><button id=race disabled>Race</button></nav>
  <nav id=controls><button id=shop disabled>Garage</button><button id=settings disabled>Settings</button><button id=home hidden>Quit run</button></nav>
  <button id=go disabled>Preparing Starbase…</button>
+ <small id=build>highwire-7145cdb984</small>
 </section>
 <section id=lobby hidden>
  <small>PRIVATE RACE　 /　 160 M TO THE PAD</small><h2>Four Optimus units</h2>
@@ -46,4 +48,27 @@ input{width:100%;color:white;background:#0e1216;border:1px solid #ffffff55;borde
  <nav><button id=diff></button><button id=quality></button><button id=sound></button><button id=region></button><button id=backstage>− Stage</button><button id=forwardstage>+ Stage</button><button id=done class=active>Done</button></nav>
 </section>
 <footer hidden id=keys><button id=left aria-label="Move left">◀</button><button id=duck>Duck</button><button id=jump>Jump</button><button id=right aria-label="Move right">▶</button></footer></main>
+<script>
+const BUILD='highwire-7145cdb984'
+;(async()=>{
+ try{
+  if(navigator.onLine&&window.caches){
+   const keys=await caches.keys()
+   const stale=keys.some(k=>k.startsWith('highwire-')&&k!==BUILD)
+   if(stale){
+    await Promise.all(keys.filter(k=>k.startsWith('highwire-')).map(k=>caches.delete(k)))
+    if(sessionStorage.getItem('highwire-boot')!==BUILD){
+     sessionStorage.setItem('highwire-boot',BUILD)
+     location.replace('./?v='+BUILD)
+     return
+    }
+   }else sessionStorage.removeItem('highwire-boot')
+  }
+  if(navigator.serviceWorker){
+   const reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+   reg.update().catch(()=>{})
+  }
+ }catch(e){}
+})()
+</script>
 <script src=app.js defer></script></html>
