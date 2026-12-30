@@ -1,75 +1,183 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=theme-color content="#211c1b"><meta name=apple-mobile-web-app-capable content=yes><link rel=icon href="icon.png"><link rel=manifest href="manifest.webmanifest"><link rel=apple-touch-icon href="icon.png"><title>Highwire</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=theme-color content="#1a1210"><meta name=apple-mobile-web-app-capable content=yes><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><meta name=apple-mobile-web-app-title content=Farstride><meta name=description content="Run with Tavi across a Martian canyon. Switch lanes, jump obstacles and duck under gates in Missions and Endless."><meta property="og:title" content="Farstride"><meta property="og:description" content="Run with Tavi across a Martian canyon. Switch lanes, jump obstacles and duck under gates in Missions and Endless."><meta property="og:image" content="https://paulelon.github.io/highwire-play/preview.jpg"><meta name="twitter:card" content="summary_large_image"><link rel=icon href="icon.png"><link rel=manifest href="manifest.webmanifest"><link rel=apple-touch-icon href="icon.png"><title>Farstride</title>
 <style>
-*{box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-body{margin:0;color:white;background:#211c1b;font:600 15px system-ui;overflow:hidden}canvas,main{position:fixed;inset:0}main{display:flex;justify-content:space-between;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(#160e0e85,transparent 23%,transparent 60%,#130e0de6)}
-header,footer,nav{display:flex;align-items:center;gap:8px}header,footer{justify-content:space-between}b,small{color:#ff5a66;letter-spacing:2px;font-size:11px}h1{font:800 clamp(34px,9vw,60px)/1.1 Arial;margin:6px 0;letter-spacing:.08em}p{font-size:14px;font-weight:500;margin:9px 0 15px}button{color:white;background:#15191ed9;border:1px solid #ffffff45;border-radius:4px;height:48px;padding:0 16px;font:bold 14px system-ui}button:active,.active{background:#e82127;color:#fff}section{width:min(100%,430px);text-shadow:0 2px 12px #000;align-self:center;padding:15px 2px 4px}nav button{flex:1}#go{background:#e82127;color:#fff;width:100%;margin-top:9px;height:54px;font-size:17px}footer button{padding:0;width:23%;height:62px;font-size:16px;background:#12171dbd}#cue{position:absolute;top:19%;left:50%;transform:translateX(-50%);background:#171a1ee8;color:#ff5a66;padding:10px 18px;border-radius:10px;white-space:nowrap}#cue:empty,[hidden]{display:none!important}#hud{text-shadow:0 1px 4px #000}#view{margin-left:auto}button:disabled{opacity:.65}
-@media(orientation:landscape){section{align-self:flex-start;width:44%;padding:0}h1{font-size:36px}p{margin:6px 0}nav button,#go{height:40px}main{background:linear-gradient(90deg,#161112bd,transparent 70%)}footer button{width:18%}}
-body,button{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-#meter{height:3px;background:#e82127;position:absolute;top:env(safe-area-inset-top);left:0;right:0;transform-origin:left;transform:scaleX(0)}
-#hud{font-variant-numeric:tabular-nums}#cue{top:max(15%,calc(78px + env(safe-area-inset-top)))}footer button{box-shadow:inset 0 1px 0 #ffffff16,0 3px 10px #0003}
-@media(orientation:portrait){section{background:linear-gradient(transparent,#160e0870);border-radius:16px}h1{font-size:clamp(32px,9.5vw,56px)}}
-@media(max-height:420px){section{max-width:375px}h1{font-size:35px}p{font-size:13px}header button{height:40px}section button{font-size:13px}}
-button{cursor:pointer;white-space:nowrap}header button{padding:0 13px}#hud{font-size:14px}#info{line-height:1.35}section{padding-top:6px}#controls{margin-top:8px}#controls button{font-size:13px;padding:0 6px}#workshop,#options{background:linear-gradient(120deg,#121619ed,#201916d9);border:1px solid #fff3;border-radius:18px;padding:16px;box-shadow:0 12px 40px #0004}h2{margin:2px 0 12px;font-size:22px}#options nav{flex-wrap:wrap}#options button{font-size:13px;padding:0 8px;flex-basis:44%}
-#workshop button{padding:0 8px}#workshop #buy{flex:3;background:#e82127;color:#fff}#workshop p{display:flex;justify-content:space-between;align-items:center}#workshop strong{font-size:21px}#coins{color:#ff5a66}#paint{height:16px;width:16px;display:inline-block;border-radius:50%;margin-right:7px;border:1px solid #fff6}
-#power{position:absolute;top:calc(max(16px,env(safe-area-inset-top)) + 50px);font-size:11px;letter-spacing:1px;text-shadow:0 1px 4px #000}#spark{position:absolute;top:29%;left:50%;color:#ffda7e;font-weight:900;font-size:20px;text-shadow:0 2px 5px #431900;opacity:0;pointer-events:none}
-#spark::before{content:"";position:absolute;width:42px;height:42px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #ffe7a4a6;border-radius:100%}
-@media(orientation:landscape){#cue{top:max(9%,env(safe-area-inset-top))}#spark{top:27%}header button{height:40px}section{width:min(48%,410px)}#info{font-size:13px}#go{height:44px}#workshop,#options{padding:12px}}
-@media(max-height:355px){h1{font-size:29px}section button,#go{height:37px}#info{margin:4px 0}h2{font-size:18px}#options button{height:37px}}
-@media(max-width:385px){header button{padding:0 10px}#hud{font-size:12px}#controls button{font-size:12px}}
-#lobby{background:#13171bef;padding:16px;border-radius:16px}
-input{width:100%;color:white;background:#0e1216;border:1px solid #ffffff55;border-radius:10px;font-size:16px;padding:11px;user-select:text;-webkit-user-select:text;touch-action:auto}
-#modes button{padding:0 6px}
-#build{display:block;margin-top:8px;opacity:.72;letter-spacing:1px;font-size:10px}
-</style>
-<main>
-<div id=meter></div>
-<header><div id=hud></div><button id=view>Optimus cam</button><button id=pause hidden aria-label=Pause>Ⅱ</button></header>
-<div id=power></div><div id=cue></div><div id=spark></div>
-<section id=menu>
- <small id=tag>TESLA × SPACEX</small><h1 id=title>HIGHWIRE</h1>
- <p id=info>Run Optimus to Starship.</p>
- <nav id=modes><button id=campaign class=active>Missions</button><button id=endless>Endless</button><button id=race disabled>Race</button></nav>
- <nav id=controls><button id=shop disabled>Garage</button><button id=settings disabled>Settings</button><button id=home hidden>Quit run</button></nav>
- <button id=go disabled>Preparing Starbase…</button>
- <small id=build>highwire-d02e884a55</small>
-</section>
-<section id=lobby hidden>
- <small>PRIVATE RACE　 /　 160 M TO THE PAD</small><h2>Four Optimus units</h2>
- <input id=address inputmode=url placeholder="wss://your-host/race" aria-label="Race server" maxlength=300 autocapitalize=off spellcheck=false>
- <p id=status>Enter the address from your race host.</p><nav><button id=cancel>Back</button><button id=join class=active>Join race</button></nav>
-</section>
-<section id=workshop hidden>
- <small>GARAGE　 /　 OPTIMUS FINISH</small>
- <p><strong><i id=paint></i><span id=coat></span></strong><span id=coins></span></p>
- <nav><button id=prev aria-label="Previous finish">‹</button><button id=buy>Equip</button><button id=next aria-label="Next finish">›</button><button id=close>Done</button></nav>
-</section>
-<section id=options hidden>
- <h2>Mission settings</h2>
- <nav><button id=diff></button><button id=quality></button><button id=sound></button><button id=region></button><button id=backstage>− Stage</button><button id=forwardstage>+ Stage</button><button id=done class=active>Done</button></nav>
-</section>
-<footer hidden id=keys><button id=left aria-label="Move left">◀</button><button id=duck>Duck</button><button id=jump>Jump</button><button id=right aria-label="Move right">▶</button></footer></main>
-<script>
-const BUILD='highwire-d02e884a55'
-;(async()=>{
- try{
-  if(navigator.onLine&&window.caches){
-   const keys=await caches.keys()
-   const stale=keys.some(k=>k.startsWith('highwire-')&&k!==BUILD)
-   if(stale){
-    await Promise.all(keys.filter(k=>k.startsWith('highwire-')).map(k=>caches.delete(k)))
-    if(sessionStorage.getItem('highwire-boot')!==BUILD){
-     sessionStorage.setItem('highwire-boot',BUILD)
-     location.replace('./?v='+BUILD)
-     return
-    }
-   }else sessionStorage.removeItem('highwire-boot')
-  }
-  if(navigator.serviceWorker){
-   const reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
-   reg.update().catch(()=>{})
-  }
- }catch(e){}
-})()
-</script>
-<script src=app.js defer></script></html>
+:root{--bone:#f7efe6;--dim:#f7efe6b8;--soot:#1a1210;--glass:#1a1210b3;--edge:#f7efe62b;--amber:#ffb23e;--flare:#ff5138;--ice:#9fe0ff;
+ --t:max(14px,env(safe-area-inset-top));--b:max(18px,calc(env(safe-area-inset-bottom) + 4px));--l:max(20px,env(safe-area-inset-left));--r:max(20px,env(safe-area-inset-right))}
+*{box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;overscroll-behavior:none;background:var(--soot);color:var(--bone);font:500 16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+canvas,main,#veil,#boot{position:fixed;inset:0}
+#veil{background:var(--soot);opacity:0;pointer-events:none}
+svg{display:block;width:100%;height:100%}svg.line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}svg.fill{fill:currentColor}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1;color:inherit;border:0;background:none;padding:0;cursor:pointer;white-space:nowrap}
+button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
 
+/* The cable: loading bar, mission track and the rule the wordmark stands on. */
+.wire{--at:0;--sag:16px;position:relative;height:var(--sag)}
+.wire svg{position:absolute;inset:0;overflow:visible;fill:none;stroke:#f7efe666;stroke-width:2.5}
+.wire svg+svg{stroke:var(--amber);clip-path:inset(-6px calc(100% - var(--at)*100%) -6px 0)}
+.wire i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px #1a121066;left:calc(var(--at)*100%);top:calc((.1 + 3.2*var(--at)*(1 - var(--at)))*var(--sag))}
+
+/* In play */
+#top{position:absolute;top:var(--t);left:var(--l);right:var(--r);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#top button{pointer-events:auto}
+#hud{text-shadow:0 1px 10px #1a1210a6,0 0 2px #1a121080;font-variant-numeric:tabular-nums}
+#score{font-size:36px;font-weight:800;line-height:1;letter-spacing:-.02em}
+#stats{font-size:14px;font-weight:600;margin-top:5px;white-space:pre}
+#charge{--left:0;width:104px;height:5px;border-radius:3px;margin-top:9px;background:#1a121066;overflow:hidden}
+#charge::after{content:"";display:block;height:100%;border-radius:3px;background:var(--bone);transform-origin:left;transform:scaleX(var(--left))}
+#charge.on{height:7px}#charge.on::after{background:var(--amber)}
+#pause{min-width:46px;height:46px;border-radius:23px;background:var(--glass);display:grid;place-items:center;padding:0 11px}#pause svg{width:24px}
+#meter{position:absolute;top:calc(var(--t) + 84px);left:var(--l);right:var(--r);--sag:9px;opacity:.95}#meter i{width:10px;height:10px;margin:-5px}
+#gauges{position:absolute;top:calc(var(--t) + 58px);right:var(--r);display:grid;gap:9px;justify-items:center}
+body[data-mode=missions] #gauges,body[data-mode=race] #gauges{top:calc(var(--t) + 112px)}
+.gauge{--left:1;--c:var(--bone);width:46px;height:46px;border-radius:50%;padding:12px;color:var(--c);position:relative;background:var(--glass)}
+.gauge::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c) calc(var(--left)*1turn),#f7efe626 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px))}
+.gauge.magnet{--c:#6fd3ff}.gauge.double{--c:#a5ff97}.gauge.boost{--c:#ffb23e}.gauge.ship{--c:#f7efe6}.gauge.shield{--c:#7dffb2}.gauge.glider{--c:#9fe0ff}
+.gauge.sentry{--c:#fff;background:var(--flare)}
+#spark{position:absolute;top:calc(var(--t) + 104px);left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;font-size:18px;font-weight:700;white-space:nowrap;text-shadow:0 1px 8px #1a1210cc}
+#spark.big{font-size:23px;font-weight:800;letter-spacing:-.01em}
+body[data-mode=missions] #spark{top:calc(var(--t) + 128px)}
+
+/* What to do now. The large form shows the gesture itself. */
+#cue{position:absolute;left:50%;bottom:calc(var(--b) + 11%);transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:46px;padding:0 20px 0 14px;border-radius:23px;background:var(--glass);font-weight:700;font-size:18px;white-space:nowrap;opacity:0;pointer-events:none}
+#cue.on{opacity:1}#cue svg{width:24px;height:24px}#cue.jump svg{rotate:0deg}#cue.duck svg{rotate:180deg}#cue.left svg{rotate:-90deg}#cue.right svg{rotate:90deg}
+#finger{display:none}
+#cue.teach{flex-direction:column;height:auto;gap:12px;padding:18px 26px 20px;border-radius:26px;background:#1a1210d9;font-size:20px}
+#cue.teach svg{display:none}
+#cue.teach #finger{display:block;position:relative;width:74px;height:74px}
+#finger::before,#finger::after{content:"";position:absolute;border-radius:50%}
+#finger::before{left:35px;top:6px;width:4px;height:62px;border-radius:2px;background:linear-gradient(var(--amber),#ffb23e00)}
+#finger::after{left:24px;top:48px;width:26px;height:26px;background:var(--bone);box-shadow:0 0 0 7px #f7efe633;animation:drag 1s cubic-bezier(.3,0,.2,1) infinite}
+#cue.duck #finger{rotate:180deg}#cue.left #finger{rotate:-90deg}#cue.right #finger{rotate:90deg}
+@keyframes drag{0%{transform:translateY(0);opacity:0}18%{opacity:1}72%{transform:translateY(-46px);opacity:1}100%{transform:translateY(-46px);opacity:0}}
+#sled{position:absolute;left:var(--l);bottom:calc(var(--b) + 4px);width:58px;height:58px;border-radius:50%;padding:15px;background:var(--glass);color:var(--ice)}
+#sled.call{background:var(--ice);color:var(--soot);animation:call .7s ease-in-out infinite alternate}@keyframes call{to{transform:scale(1.12)}}
+#count{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:118px;font-weight:800;line-height:1;pointer-events:none;text-shadow:0 4px 30px #1a1210b3}
+#skip{position:absolute;left:0;right:0;bottom:calc(var(--b) + 8px);text-align:center;font-weight:600;color:var(--dim);pointer-events:none}
+
+/* Menus */
+main{pointer-events:none}main>*{pointer-events:auto}#meter,#gauges{pointer-events:none}
+body:not([data-phase=run]):not([data-phase=fall]):not([data-phase=extract]) main{background:linear-gradient(#1a121000 34%,#1a1210e0 78%,#1a1210f2)}
+body[data-phase=lost] main,body[data-phase=win] main{background:linear-gradient(#1a121000 14%,#1a1210cc 50%,#1a1210f2)!important}
+body[data-phase=pause] main{background:#1a1210a8!important}
+.sheet{position:absolute;left:var(--l);right:var(--r);bottom:var(--b);max-width:440px;margin:auto}
+#wordmark{margin:0 0 18px;font-size:min(14.5vw,76px);font-weight:900;font-stretch:110%;line-height:.92;letter-spacing:-.055em;text-indent:-.04em}
+#menuWire{--at:.86;margin:0 calc(-1*var(--l)) 0;margin-top:-13px}
+#title{margin:0;font-size:clamp(46px,14vw,68px);font-weight:900;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#badge{margin:12px 0 0;font-weight:700;color:var(--dim)}#badge.cheer{color:var(--amber);font-size:19px}
+#info{margin:10px 0 18px;color:var(--dim);font-size:17px;text-wrap:balance}
+.stars{display:inline-flex;gap:5px;vertical-align:-4px;color:#f7efe640}.stars svg{width:22px;height:22px}.stars .won{color:var(--amber)}#badge .stars svg{width:38px;height:38px}
+#facts{display:flex;gap:26px;margin:0 0 18px;font-variant-numeric:tabular-nums}#facts div{display:flex;flex-direction:column-reverse}#facts dd{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}#facts dt{font-size:14px;color:var(--dim)}
+#goals{list-style:none;margin:0 0 20px;padding:0;font-size:15px}
+#goals li{--at:0;display:flex;justify-content:space-between;padding:7px 0 9px;background:linear-gradient(var(--amber) 0 0) 0 100%/calc(var(--at)*100%) 2px no-repeat,linear-gradient(var(--edge) 0 0) 0 100%/100% 2px no-repeat}
+#goals b{font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}#goals .done b{color:var(--amber)}
+.primary{display:block;width:100%;height:60px;border-radius:20px;background:var(--amber);color:var(--soot);font-size:20px;font-weight:800;letter-spacing:-.01em}
+.primary:active{background:#ffcb7d;transform:scale(.985)}
+.row,.seg{min-width:0}.seg{display:flex;gap:3px;padding:3px;border-radius:15px;background:#1a1210a6}
+.seg button{flex:1 1 0;min-width:0;height:42px;border-radius:12px;color:var(--dim);padding:0 8px}.seg button[aria-pressed=true]{background:var(--bone);color:var(--soot)}
+#modes{margin-bottom:12px}#modes button{height:46px;font-size:17px}
+#stage{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;text-align:center;margin-bottom:12px;font-weight:700;font-size:18px}#stage button{width:46px;height:46px;padding:11px;border-radius:50%;background:var(--glass)}#stage .stars{display:flex;justify-content:center;margin-top:3px}
+.quiet{display:flex;justify-content:center;gap:34px;margin-top:6px}.quiet button{height:46px;padding:0 6px;color:var(--bone)}.quiet button:active{color:var(--amber)}
+#keysHint{margin:4px 0 0;text-align:center;font-size:14px;color:var(--dim)}
+.panel{padding:22px 20px 20px;border-radius:30px;background:#1a1210eb;max-height:calc(100% - var(--t) - var(--b));overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.panel::-webkit-scrollbar{display:none}.panel,.panel *,#menu,#menu *{touch-action:pan-y}
+h2{margin:0 0 16px;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.row{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;margin-bottom:10px}.row .seg button{font-size:14px;padding:0 4px;height:40px}
+.panel .primary{margin-top:16px}
+.links{display:flex;align-items:center;gap:18px}.links a,#about{line-height:44px;color:var(--bone);font-size:15px}#credits{margin:0 0 6px;font-size:14px;color:var(--dim)}#credits a{color:var(--bone)}
+#purse{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}#purse h2{margin:0}#coins{font-weight:700;color:var(--amber)}
+#swatches{display:flex;justify-content:space-between;margin-bottom:16px}#swatches button{--paint:#fff;width:52px;height:52px;border-radius:50%;background:var(--paint);box-shadow:inset 0 0 0 1px #fff4,inset 0 -8px 14px #0004}
+#swatches button[aria-pressed=true]{outline:3px solid var(--bone);outline-offset:4px}#swatches .locked{opacity:.45}#swatches .locked[aria-pressed=true]{opacity:1}
+#coat{font-size:19px;font-weight:700}
+input{width:100%;color:inherit;background:#0006;border:1px solid var(--edge);border-radius:14px;font-size:16px;padding:14px;user-select:text;-webkit-user-select:text;touch-action:auto}
+.pair{display:flex;gap:10px;margin-top:16px}.pair button{flex:1;height:60px;border-radius:20px;background:#f7efe61a;font-size:18px}.pair .primary{margin:0;background:var(--amber)}
+
+@media(orientation:landscape){
+ body[data-phase=lost] main,body[data-phase=win] main{background:linear-gradient(90deg,#1a1210eb,#1a1210b3 38%,#1a121000 66%)!important}
+ body:not([data-phase=run]):not([data-phase=fall]):not([data-phase=extract]) main{background:linear-gradient(90deg,#1a1210eb,#1a1210a6 34%,#1a121000 62%)}
+ .sheet{right:auto;margin:0;width:min(46vw,400px)}
+ #menu{max-height:calc(100% - var(--t) - var(--b));overflow-y:auto;scrollbar-width:none}
+ #menuWire{margin-right:0}
+ #wordmark{font-size:min(8vw,68px)}
+ #cue{bottom:calc(var(--b) + 2%)}#meter{left:32%;right:32%;top:calc(var(--t) + 14px)}
+ body[data-mode] #gauges{top:calc(var(--t) + 58px)}body[data-mode] #spark{top:calc(var(--t) + 34px)}
+}
+/* A phone on its side: keep every control on screen. */
+@media(orientation:landscape) and (max-height:480px){
+ :root{--b:max(12px,env(safe-area-inset-bottom))}
+ #wordmark{font-size:min(8vw,50px);margin-bottom:14px}#title{font-size:44px}#info{margin:6px 0 10px;font-size:15px}#facts{margin-bottom:10px;gap:20px}#facts dd{font-size:18px}
+ #goals,#keysHint{display:none}#badge{margin-top:6px}#badge .stars svg{width:28px;height:28px}
+ .primary{height:50px;border-radius:17px;font-size:18px}#modes{margin-bottom:9px}#modes button{height:40px}.quiet{margin-top:2px}.quiet button{height:42px}
+ #stage{margin-bottom:8px;font-size:16px}#stage button{width:40px;height:40px;padding:9px}
+ .panel{width:min(58vw,470px);padding:16px 18px}h2{font-size:22px;margin-bottom:10px}
+ #options{max-width:none;width:min(calc(100vw - var(--l) - var(--r)),690px);display:grid;grid-template-columns:1fr 1fr;column-gap:22px}#options h2,#options #credits{grid-column:1/-1}
+ .row{margin-bottom:6px;grid-template-columns:70px 1fr;gap:6px;font-size:15px}.row .seg button{flex:1 1 auto;height:38px;font-size:13px;padding:0 3px}.links{justify-self:start}#options #done{margin-top:0;height:44px}
+ .pair{margin-top:12px}.pair button{height:48px;border-radius:16px;font-size:16px}
+ #cue.teach{flex-direction:row;padding:12px 24px 12px 16px}#cue.teach #finger{width:60px;height:60px;zoom:.82}
+ #swatches button{width:42px;height:42px}#score{font-size:30px}
+}
+/* Too narrow for two columns of settings: one column that scrolls. */
+@media(orientation:landscape) and (max-width:640px){#options{display:block;width:min(74vw,440px)}#options #done{margin-top:6px}}
+@media(orientation:portrait) and (max-height:700px){#goals{margin-bottom:14px;font-size:14px}#wordmark{font-size:min(14.5vw,76px)}#info{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){#finger::after{animation:none;transform:translateY(-46px)}#sled.call{animation:none}}
+
+/* Loading */
+#boot{display:none;background:var(--soot);place-content:center;padding:0 20px}
+.loading #boot{display:grid}.failed #boot{display:none}
+#boot b{font-size:min(13vw,76px);font-weight:900;font-stretch:110%;letter-spacing:-.055em;line-height:.92;padding-bottom:10px}
+.loading:not(.failed) #menu{visibility:hidden}
+#region button{white-space:normal;line-height:1.1}
+@media(max-width:380px){#region button{font-size:12px}}
+</style>
+<body class=loading data-phase=menu data-mode=missions>
+<main>
+<div id=top hidden><div id=hud><div id=score></div><div id=stats></div><div id=charge aria-hidden=true></div></div><button id=pause aria-label=Pause></button></div>
+<div id=meter class=wire hidden aria-hidden=true><svg viewBox="0 0 100 10" preserveAspectRatio=none><path vector-effect=non-scaling-stroke d="M0 1Q50 17 100 1"/></svg><svg viewBox="0 0 100 10" preserveAspectRatio=none><path vector-effect=non-scaling-stroke d="M0 1Q50 17 100 1"/></svg><i></i></div>
+<div id=gauges></div>
+<div id=spark role=status></div>
+<div id=cue><svg class=line viewBox="0 0 24 24"><path d="M12 20V5M5.500 11.500L12 5l6.500 6.500"/></svg><i id=finger></i><span id=cueText></span></div>
+<button id=sled hidden aria-label="Use the Glider"></button>
+<div id=count aria-live=assertive></div>
+<div id=skip hidden>Tap to skip</div>
+<section id=menu class=sheet>
+ <div id=wordmark>Farstride<div id=menuWire class=wire><svg viewBox="0 0 100 10" preserveAspectRatio=none><path vector-effect=non-scaling-stroke d="M0 1Q50 17 100 1"/></svg><i></i></div></div>
+ <h1 id=title hidden>Farstride</h1>
+ <div id=badge hidden></div>
+ <p id=info></p>
+ <dl id=facts hidden></dl>
+ <ul id=goals hidden></ul>
+ <div id=modes class=seg><button id=campaign>Missions</button><button id=endless>Endless</button><button id=race hidden disabled>Race</button></div>
+ <div id=stage hidden><button id=backstage aria-label="Previous mission"><svg class=line viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><span id=stageName></span><span id=stageMedals></span></div><button id=forwardstage aria-label="Next mission"><svg class=line viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <button id=go class=primary disabled>Play</button>
+ <div class=quiet><button id=restart hidden>Start over</button><button id=shop disabled>Garage</button><button id=settings disabled>Settings</button><button id=home hidden>Menu</button></div>
+ <p id=keysHint hidden>← → change wire, ↑ jump, ↓ duck, E Glider, Esc pause</p>
+</section>
+<section id=lobby class="sheet panel" hidden>
+ <h2>Four-player race</h2>
+ <input id=address inputmode=url placeholder="wss://your-host/race" aria-label="Race server" maxlength=300 autocapitalize=off spellcheck=false>
+ <p id=status>Enter the address from your race host.</p><div class=pair><button id=cancel>Back</button><button id=join class=primary>Join Race</button></div>
+</section>
+<section id=workshop class="sheet panel" hidden>
+ <div id=purse><h2>Garage</h2><span id=coins></span></div>
+ <div id=swatches></div>
+ <div id=coat></div>
+ <div class=pair><button id=close>Done</button><button id=buy class=primary>Wear this</button></div>
+</section>
+<section id=options class="sheet panel" hidden>
+ <h2>Settings</h2>
+ <div class=row><span>Difficulty</span><div id=diff class=seg></div></div>
+ <div class=row id=worldRow><span>World</span><div id=region class=seg></div></div>
+ <div class=row><span>Camera</span><div id=view class=seg></div></div>
+ <div class=row><span>Graphics</span><div id=quality class=seg></div></div>
+ <div class=row><span>Sound</span><div id=sound class=seg></div></div>
+ <div class=row id=buzzRow><span>Haptics</span><div id=buzz class=seg></div></div>
+ <div class=links><button id=about>Credits</button><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="https://github.com/PaulElon/highwire-play/issues" target="_blank" rel="noopener">Support</a></div>
+ <p id=credits hidden>Independent game. Models, adapted for play under CC BY 4.0: Tesla Optimus Gen 3 by Michael, Tesla Cybertruck by TAIGA-ZOE and SpaceX Starship by timofeyr0, all on Sketchfab. Perseverance rover by Brian Kumanchik, NASA/JPL-Caltech. Rock textures by Dario Barresi, Rico Cilliers and Rob Tuytel, Poly Haven (CC0). Built with Three.js.</p>
+ <button id=done class=primary>Done</button>
+</section>
+</main>
+<div id=veil></div>
+<div id=boot><b>Farstride</b><div id=loading class=wire><svg viewBox="0 0 100 10" preserveAspectRatio=none><path vector-effect=non-scaling-stroke d="M0 1Q50 17 100 1"/></svg><svg viewBox="0 0 100 10" preserveAspectRatio=none><path vector-effect=non-scaling-stroke d="M0 1Q50 17 100 1"/></svg><i></i></div></div>
+<script src=app.js defer></script></html>
