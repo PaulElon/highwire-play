@@ -2,15 +2,15 @@
 <style>
 *{box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;color:white;background:#211c1b;font:600 15px system-ui;overflow:hidden}canvas,main{position:fixed;inset:0}main{display:flex;justify-content:space-between;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(#160e0e85,transparent 23%,transparent 60%,#130e0de6)}
-header,footer,nav{display:flex;align-items:center;gap:8px}header,footer{justify-content:space-between}b,small{color:#ffc364;letter-spacing:2px;font-size:11px}h1{font:italic 1000 clamp(40px,12vw,78px)/1 Arial;margin:6px 0;letter-spacing:-2px}p{font-size:14px;font-weight:500;margin:9px 0 15px}button{color:white;background:#15191ed9;border:1px solid #ffffff45;border-radius:11px;height:48px;padding:0 16px;font:bold 14px system-ui}button:active,.active{background:#ffb548;color:#20170f}section{width:min(100%,430px);text-shadow:0 2px 12px #000;align-self:center;padding:15px 2px 4px}nav button{flex:1}#go{background:#ffb548;color:#23190d;width:100%;margin-top:9px;height:54px;font-size:17px}footer button{padding:0;width:23%;height:62px;font-size:16px;background:#12171dbd}#cue{position:absolute;top:19%;left:50%;transform:translateX(-50%);background:#171a1ee8;color:#ffc364;padding:10px 18px;border-radius:10px;white-space:nowrap}#cue:empty,[hidden]{display:none!important}#hud{text-shadow:0 1px 4px #000}#view{margin-left:auto}button:disabled{opacity:.65}
-@media(orientation:landscape){section{align-self:flex-start;width:44%;padding:0}h1{font-size:40px}p{margin:6px 0}nav button,#go{height:40px}main{background:linear-gradient(90deg,#161112bd,transparent 70%)}footer button{width:18%}}
+header,footer,nav{display:flex;align-items:center;gap:8px}header,footer{justify-content:space-between}b,small{color:#ff5a66;letter-spacing:2px;font-size:11px}h1{font:800 clamp(34px,9vw,60px)/1.1 Arial;margin:6px 0;letter-spacing:.08em}p{font-size:14px;font-weight:500;margin:9px 0 15px}button{color:white;background:#15191ed9;border:1px solid #ffffff45;border-radius:4px;height:48px;padding:0 16px;font:bold 14px system-ui}button:active,.active{background:#e82127;color:#fff}section{width:min(100%,430px);text-shadow:0 2px 12px #000;align-self:center;padding:15px 2px 4px}nav button{flex:1}#go{background:#e82127;color:#fff;width:100%;margin-top:9px;height:54px;font-size:17px}footer button{padding:0;width:23%;height:62px;font-size:16px;background:#12171dbd}#cue{position:absolute;top:19%;left:50%;transform:translateX(-50%);background:#171a1ee8;color:#ff5a66;padding:10px 18px;border-radius:10px;white-space:nowrap}#cue:empty,[hidden]{display:none!important}#hud{text-shadow:0 1px 4px #000}#view{margin-left:auto}button:disabled{opacity:.65}
+@media(orientation:landscape){section{align-self:flex-start;width:44%;padding:0}h1{font-size:36px}p{margin:6px 0}nav button,#go{height:40px}main{background:linear-gradient(90deg,#161112bd,transparent 70%)}footer button{width:18%}}
 body,button{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-#meter{height:3px;background:#ffba52;position:absolute;top:env(safe-area-inset-top);left:0;right:0;transform-origin:left;transform:scaleX(0)}
+#meter{height:3px;background:#e82127;position:absolute;top:env(safe-area-inset-top);left:0;right:0;transform-origin:left;transform:scaleX(0)}
 #hud{font-variant-numeric:tabular-nums}#cue{top:max(15%,calc(78px + env(safe-area-inset-top)))}footer button{box-shadow:inset 0 1px 0 #ffffff16,0 3px 10px #0003}
-@media(orientation:portrait){section{background:linear-gradient(transparent,#160e0870);border-radius:16px}h1{font-size:clamp(40px,13vw,63px)}}
+@media(orientation:portrait){section{background:linear-gradient(transparent,#160e0870);border-radius:16px}h1{font-size:clamp(32px,9.5vw,56px)}}
 @media(max-height:420px){section{max-width:375px}h1{font-size:35px}p{font-size:13px}header button{height:40px}section button{font-size:13px}}
 button{cursor:pointer;white-space:nowrap}header button{padding:0 13px}#hud{font-size:14px}#info{line-height:1.35}section{padding-top:6px}#controls{margin-top:8px}#controls button{font-size:13px;padding:0 6px}#workshop,#options{background:linear-gradient(120deg,#121619ed,#201916d9);border:1px solid #fff3;border-radius:18px;padding:16px;box-shadow:0 12px 40px #0004}h2{margin:2px 0 12px;font-size:22px}#options nav{flex-wrap:wrap}#options button{font-size:13px;padding:0 8px;flex-basis:44%}
-#workshop button{padding:0 8px}#workshop #buy{flex:3;background:#ffb548;color:#20170f}#workshop p{display:flex;justify-content:space-between;align-items:center}#workshop strong{font-size:21px}#coins{color:#ffc364}#paint{height:16px;width:16px;display:inline-block;border-radius:50%;margin-right:7px;border:1px solid #fff6}
+#workshop button{padding:0 8px}#workshop #buy{flex:3;background:#e82127;color:#fff}#workshop p{display:flex;justify-content:space-between;align-items:center}#workshop strong{font-size:21px}#coins{color:#ff5a66}#paint{height:16px;width:16px;display:inline-block;border-radius:50%;margin-right:7px;border:1px solid #fff6}
 #power{position:absolute;top:calc(max(16px,env(safe-area-inset-top)) + 50px);font-size:11px;letter-spacing:1px;text-shadow:0 1px 4px #000}#spark{position:absolute;top:29%;left:50%;color:#ffda7e;font-weight:900;font-size:20px;text-shadow:0 2px 5px #431900;opacity:0;pointer-events:none}
 #spark::before{content:"";position:absolute;width:42px;height:42px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #ffe7a4a6;border-radius:100%}
 @media(orientation:landscape){#cue{top:max(9%,env(safe-area-inset-top))}#spark{top:27%}header button{height:40px}section{width:min(48%,410px)}#info{font-size:13px}#go{height:44px}#workshop,#options{padding:12px}}
@@ -22,27 +22,27 @@ input{width:100%;color:white;background:#0e1216;border:1px solid #ffffff55;borde
 </style>
 <main>
 <div id=meter></div>
-<header><div id=hud></div><button id=view>Bodycam</button><button id=pause hidden aria-label=Pause>Ⅱ</button></header>
+<header><div id=hud></div><button id=view>Optimus cam</button><button id=pause hidden aria-label=Pause>Ⅱ</button></header>
 <div id=power></div><div id=cue></div><div id=spark></div>
 <section id=menu>
- <small id=tag>MARS　 /　 MARINERIS</small><h1 id=title>HIGHWIRE</h1>
- <p id=info>Chain 12 coins for a boost. Swipe to dodge, jump or duck.</p>
- <nav id=modes><button id=campaign class=active>Campaign</button><button id=endless>Endless</button><button id=race disabled>Race</button></nav>
- <nav id=controls><button id=shop disabled>Workshop</button><button id=settings disabled>Settings</button><button id=home hidden>Quit run</button></nav>
- <button id=go disabled>Loading canyon…</button>
+ <small id=tag>TESLA × SPACEX</small><h1 id=title>HIGHWIRE</h1>
+ <p id=info>Run Optimus to Starship.</p>
+ <nav id=modes><button id=campaign class=active>Missions</button><button id=endless>Endless</button><button id=race disabled>Race</button></nav>
+ <nav id=controls><button id=shop disabled>Garage</button><button id=settings disabled>Settings</button><button id=home hidden>Quit run</button></nav>
+ <button id=go disabled>Preparing Starbase…</button>
 </section>
 <section id=lobby hidden>
- <small>PRIVATE RACE　 /　 160 M</small><h2>Four runners</h2>
+ <small>PRIVATE RACE　 /　 160 M TO THE PAD</small><h2>Four Optimus units</h2>
  <input id=address inputmode=url placeholder="wss://your-host/race" aria-label="Race server" maxlength=300 autocapitalize=off spellcheck=false>
  <p id=status>Enter the address from your race host.</p><nav><button id=cancel>Back</button><button id=join class=active>Join race</button></nav>
 </section>
 <section id=workshop hidden>
- <small>WORKSHOP　 /　 SHELL FINISH</small>
+ <small>GARAGE　 /　 OPTIMUS FINISH</small>
  <p><strong><i id=paint></i><span id=coat></span></strong><span id=coins></span></p>
  <nav><button id=prev aria-label="Previous finish">‹</button><button id=buy>Equip</button><button id=next aria-label="Next finish">›</button><button id=close>Done</button></nav>
 </section>
 <section id=options hidden>
- <h2>Run settings</h2>
+ <h2>Mission settings</h2>
  <nav><button id=diff></button><button id=quality></button><button id=sound></button><button id=region></button><button id=backstage>− Stage</button><button id=forwardstage>+ Stage</button><button id=done class=active>Done</button></nav>
 </section>
 <footer hidden id=keys><button id=left aria-label="Move left">◀</button><button id=duck>Duck</button><button id=jump>Jump</button><button id=right aria-label="Move right">▶</button></footer></main>
