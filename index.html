@@ -31,10 +31,10 @@ button:disabled{opacity:.42;cursor:default}
 #pause{min-width:46px;height:46px;border-radius:23px;background:var(--glass);display:grid;place-items:center;padding:0 11px}#pause svg{width:24px}
 #meter{position:absolute;top:calc(var(--t) + 84px);left:var(--l);right:var(--r);--sag:9px;opacity:.95}#meter i{width:10px;height:10px;margin:-5px}
 #gauges{position:absolute;top:calc(var(--t) + 58px);right:var(--r);display:grid;gap:9px;justify-items:center}
-body[data-mode=missions] #gauges,body[data-mode=race] #gauges{top:calc(var(--t) + 112px)}
+body[data-mode=missions] #gauges{top:calc(var(--t) + 112px)}
 .gauge{--left:1;--c:var(--bone);width:46px;height:46px;border-radius:50%;padding:12px;color:var(--c);position:relative;background:var(--glass)}
 .gauge::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c) calc(var(--left)*1turn),#f7efe626 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px))}
-.gauge.magnet{--c:#6fd3ff}.gauge.double{--c:#a5ff97}.gauge.boost{--c:#ffb23e}.gauge.ship{--c:#f7efe6}.gauge.shield{--c:#7dffb2}.gauge.glider{--c:#9fe0ff}
+.gauge.magnet{--c:#6fd3ff}.gauge.double{--c:#a5ff97}.gauge.boost{--c:#ffb23e}.gauge.ship{--c:#f7efe6}.gauge.glider{--c:#9fe0ff}
 .gauge.sentry{--c:#fff;background:var(--flare)}
 #spark{position:absolute;top:calc(var(--t) + 104px);left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;font-size:18px;font-weight:700;white-space:nowrap;text-shadow:0 1px 8px #1a1210cc}
 #spark.big{font-size:23px;font-weight:800;letter-spacing:-.01em}
@@ -91,7 +91,6 @@ h2{margin:0 0 16px;font-size:28px;font-weight:800;letter-spacing:-.03em;line-hei
 #swatches{display:flex;justify-content:space-between;margin-bottom:16px}#swatches button{--paint:#fff;width:52px;height:52px;border-radius:50%;background:var(--paint);box-shadow:inset 0 0 0 1px #fff4,inset 0 -8px 14px #0004}
 #swatches button[aria-pressed=true]{outline:3px solid var(--bone);outline-offset:4px}#swatches .locked{opacity:.45}#swatches .locked[aria-pressed=true]{opacity:1}
 #coat{font-size:19px;font-weight:700}
-input{width:100%;color:inherit;background:#0006;border:1px solid var(--edge);border-radius:14px;font-size:16px;padding:14px;user-select:text;-webkit-user-select:text;touch-action:auto}
 .pair{display:flex;gap:10px;margin-top:16px}.pair button{flex:1;height:60px;border-radius:20px;background:#f7efe61a;font-size:18px}.pair .primary{margin:0;background:var(--amber)}
 
 @media(orientation:landscape){
@@ -148,16 +147,11 @@ input{width:100%;color:inherit;background:#0006;border:1px solid var(--edge);bor
  <p id=info></p>
  <dl id=facts hidden></dl>
  <ul id=goals hidden></ul>
- <div id=modes class=seg><button id=campaign>Missions</button><button id=endless>Endless</button><button id=race hidden disabled>Race</button></div>
+ <div id=modes class=seg><button id=campaign>Missions</button><button id=endless>Endless</button></div>
  <div id=stage hidden><button id=backstage aria-label="Previous mission"><svg class=line viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><span id=stageName></span><span id=stageMedals></span></div><button id=forwardstage aria-label="Next mission"><svg class=line viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
  <button id=go class=primary disabled>Play</button>
  <div class=quiet><button id=restart hidden>Start over</button><button id=shop disabled>Garage</button><button id=settings disabled>Settings</button><button id=home hidden>Menu</button></div>
  <p id=keysHint hidden>← → change wire, ↑ jump, ↓ duck, E Glider, Esc pause</p>
-</section>
-<section id=lobby class="sheet panel" hidden>
- <h2>Four-player race</h2>
- <input id=address inputmode=url placeholder="wss://your-host/race" aria-label="Race server" maxlength=300 autocapitalize=off spellcheck=false>
- <p id=status>Enter the address from your race host.</p><div class=pair><button id=cancel>Back</button><button id=join class=primary>Join Race</button></div>
 </section>
 <section id=workshop class="sheet panel" hidden>
  <div id=purse><h2>Garage</h2><span id=coins></span></div>

@@ -1,4 +1,4 @@
-const key='farstride-33f80044be', files=["./","truck.mesh","Rover.mesh","rocket.mesh","privacy.html","version.txt","credits.txt","preview.jpg","app.js","icon.png","manifest.webmanifest","Automaton.gltf","Automaton.bin","shell.jpg","normal.jpg","rock.jpg","cliffs.jpg","sand.jpg"]
+const key='farstride-9e228e486e', files=["./","Rover.mesh","rocket.mesh","privacy.html","version.txt","credits.txt","preview.jpg","app.js","icon.png","manifest.webmanifest","Automaton.gltf","Automaton.bin","shell.jpg","normal.jpg","rock.jpg","cliffs.jpg","sand.jpg"]
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(key)
  for(const url of files){
