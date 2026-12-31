@@ -5,4 +5,4 @@ Spacex Starship by timofeyr0 https://sketchfab.com/3d-models/spacex-starship-0dd
 These three models are licensed CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Mars 2020 Perseverance Rover by Brian Kumanchik, NASA/JPL-Caltech. Adapted from https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Mars%202020%20Perseverance%20Rover
 Independent game. No endorsement implied.
- Rock Face 03 by Dario Barresi / Rico Cilliers and Aerial Rocks 02 by Rob Tuytel, Poly Haven (CC0). Three.js MIT license included.
+ Jezero crater: HiRISE elevation and image, NASA/JPL/University of Arizona. Rocks and close-up ground by Greg Zaal, Rico Cilliers, Jenelle van Heerden, Dario Barresi and Dimitrios Savva, Poly Haven (CC0). Three.js MIT license included.
