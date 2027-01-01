@@ -1,1 +1,1 @@
-{"name":"Farstride Frames","short_name":"Frames","display":"standalone","start_url":"./frames.html","background_color":"#1a1210","theme_color":"#1a1210","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}],"id":"./frames.html"}
+{"name":"Farstride Frames","short_name":"Frames","display":"standalone","start_url":"./frames.html","background_color":"#1a1210","theme_color":"#1a1210","icons":[{"src":"icon.png","sizes":"1024x1024","type":"image/png"},{"src":"icon-180.png","sizes":"180x180","type":"image/png"}],"id":"./frames.html"}
